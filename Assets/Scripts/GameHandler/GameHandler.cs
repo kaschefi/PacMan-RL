@@ -363,11 +363,12 @@ namespace GameHandler
             if (sh != null)
                 sh.UpdateHighScore();
 
-            // Trigger death event for RL agent (EndEpisode + negative reward)
-            OnPlayerDied?.Invoke();
-
-            // In RL: Reset entire board (all pellets + all ghosts) fresh in 0.0s (no 3s Invoke wait)
-            ResetBoard();
+            // Trigger death event for RL agent (EndEpisode -> OnEpisodeBegin -> ResetArea + SetActiveGhostCount).
+            // Only fall back to ResetBoard() directly when no RL agent is subscribed (e.g., manual play).
+            if (OnPlayerDied != null)
+                OnPlayerDied.Invoke();
+            else
+                ResetBoard();
         }
 
         public void ResetGhostsAndPlayer()
@@ -521,9 +522,12 @@ namespace GameHandler
 
         private void NextLevel()
         {
-            // In RL: Level cleared = episode success. Reset fresh in 0.0s (no 6s wait timer)
-            OnBoardCleared?.Invoke();
-            ResetBoard();
+            // In RL: Level cleared = episode success. EndEpisode() synchronously triggers OnEpisodeBegin() -> ResetArea() + SetActiveGhostCount().
+            // Only fall back to ResetBoard() directly when no RL agent is subscribed.
+            if (OnBoardCleared != null)
+                OnBoardCleared.Invoke();
+            else
+                ResetBoard();
         }
 
         public void TogglePause()

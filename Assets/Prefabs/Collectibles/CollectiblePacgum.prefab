@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7012683213393820896}
   - component: {fileID: -5939653336752054576}
   - component: {fileID: 1269289493720537036}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CollectiblePacgum
   m_TagString: PacGum
   m_Icon: {fileID: 0}

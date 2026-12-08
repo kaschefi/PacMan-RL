@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5213335955460777217}
   - component: {fileID: 1572318285527559253}
   - component: {fileID: 2593082357038616140}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CollectiblePower
   m_TagString: Energizer
   m_Icon: {fileID: 0}

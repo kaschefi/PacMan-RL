@@ -1,0 +1,41 @@
+{
+    "num_ghosts": {
+        "lesson_num": 0
+    },
+    "PacmanAgent": {
+        "checkpoints": [
+            {
+                "steps": 499968,
+                "file_path": "results\\pacman_ppo_04\\PacmanAgent\\PacmanAgent-499968.onnx",
+                "reward": 5.939687041915022,
+                "creation_time": 1796742955.4992085,
+                "auxillary_file_paths": [
+                    "results\\pacman_ppo_04\\PacmanAgent\\PacmanAgent-499968.pt"
+                ]
+            },
+            {
+                "steps": 672000,
+                "file_path": "results\\pacman_ppo_04\\PacmanAgent\\PacmanAgent-672000.onnx",
+                "reward": 5.962812189711258,
+                "creation_time": 1796743370.6938052,
+                "auxillary_file_paths": [
+                    "results\\pacman_ppo_04\\PacmanAgent\\PacmanAgent-672000.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 672000,
+            "file_path": "results\\pacman_ppo_04\\PacmanAgent.onnx",
+            "reward": 5.962812189711258,
+            "creation_time": 1796743370.6938052,
+            "auxillary_file_paths": [
+                "results\\pacman_ppo_04\\PacmanAgent\\PacmanAgent-672000.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

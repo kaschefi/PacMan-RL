@@ -1,0 +1,68 @@
+{
+    "num_ghosts": {
+        "lesson_num": 3
+    },
+    "PacmanAgent": {
+        "checkpoints": [
+            {
+                "steps": 1999915,
+                "file_path": "results\\pacman_ppo_06\\PacmanAgent\\PacmanAgent-1999915.onnx",
+                "reward": 16.20076086407616,
+                "creation_time": 1796752273.3072383,
+                "auxillary_file_paths": [
+                    "results\\pacman_ppo_06\\PacmanAgent\\PacmanAgent-1999915.pt"
+                ]
+            },
+            {
+                "steps": 2499993,
+                "file_path": "results\\pacman_ppo_06\\PacmanAgent\\PacmanAgent-2499993.onnx",
+                "reward": 18.061852118548224,
+                "creation_time": 1796753352.5427153,
+                "auxillary_file_paths": [
+                    "results\\pacman_ppo_06\\PacmanAgent\\PacmanAgent-2499993.pt"
+                ]
+            },
+            {
+                "steps": 2823860,
+                "file_path": "results\\pacman_ppo_06\\PacmanAgent\\PacmanAgent-2823860.onnx",
+                "reward": 20.78575913802437,
+                "creation_time": 1796754253.5564744,
+                "auxillary_file_paths": [
+                    "results\\pacman_ppo_06\\PacmanAgent\\PacmanAgent-2823860.pt"
+                ]
+            },
+            {
+                "steps": 2999996,
+                "file_path": "results\\pacman_ppo_06\\PacmanAgent\\PacmanAgent-2999996.onnx",
+                "reward": 22.784198602040608,
+                "creation_time": 1796754708.8357208,
+                "auxillary_file_paths": [
+                    "results\\pacman_ppo_06\\PacmanAgent\\PacmanAgent-2999996.pt"
+                ]
+            },
+            {
+                "steps": 3384440,
+                "file_path": "results\\pacman_ppo_06\\PacmanAgent\\PacmanAgent-3384440.onnx",
+                "reward": 24.584578495025635,
+                "creation_time": 1796755657.3509436,
+                "auxillary_file_paths": [
+                    "results\\pacman_ppo_06\\PacmanAgent\\PacmanAgent-3384440.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 3384440,
+            "file_path": "results\\pacman_ppo_06\\PacmanAgent.onnx",
+            "reward": 24.584578495025635,
+            "creation_time": 1796755657.3509436,
+            "auxillary_file_paths": [
+                "results\\pacman_ppo_06\\PacmanAgent\\PacmanAgent-3384440.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

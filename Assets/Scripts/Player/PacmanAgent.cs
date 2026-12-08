@@ -30,7 +30,7 @@ namespace Player
         public float energizerReward = 0.50f;
 
         [Tooltip("Dense reward granted when Pac-Man eats a frightened ghost.")]
-        public float ghostEatenReward = 1.50f;
+        public float ghostEatenReward = 3.50f;
 
         [Tooltip("Terminal reward granted when all pellets in the maze are cleared (Win condition).")]
         public float boardClearedReward = 15.0f;
@@ -42,11 +42,14 @@ namespace Player
         public float stepPenalty = -0.0005f;
 
         [Tooltip("Minor penalty applied when attempting to steer into an immediately blocked wall.")]
-        public float invalidMovePenalty = -0.005f;
+        public float invalidMovePenalty = -0.001f;
 
         [Header("Curriculum Learning")]
         [Tooltip("Whether to read ghost difficulty parameters from Academy.Instance.EnvironmentParameters.")]
         public bool enableCurriculum = true;
+
+        [Tooltip("MaxStep limit applied only when 0 ghosts are active (Lesson 1). When ghosts are active, MaxStep is set to 0 (no timeout).")]
+        public int noGhostsMaxStep = 4000;
 
         private bool _isSubscribed;
 
@@ -111,14 +114,7 @@ namespace Player
             ResolveDependencies();
             SubscribeEvents();
 
-            // 1. Apply Curriculum Learning: Adjust active ghost count from Academy environment parameters
-            if (enableCurriculum && _pacManArea != null)
-            {
-                float ghostParam = Academy.Instance.EnvironmentParameters.GetWithDefault("num_ghosts", 4.0f);
-                _pacManArea.SetActiveGhostCount(Mathf.RoundToInt(ghostParam));
-            }
-
-            // 2. Reset entire local training area in 0.0s (resets pellets, ghosts, score, physics)
+            // 1. Reset entire local training area in 0.0s (resets pellets, ghosts, score, physics)
             if (_pacManArea != null)
             {
                 _pacManArea.ResetArea();
@@ -128,6 +124,18 @@ namespace Player
                 _gameHandler.ResetBoard();
                 Physics2D.SyncTransforms();
             }
+
+            // 2. Apply Curriculum Learning AFTER ResetArea (so ResetBoard doesn't re-enable disabled ghosts)
+            int activeGhosts = 4;
+            if (enableCurriculum && _pacManArea != null)
+            {
+                float ghostParam = Academy.Instance.EnvironmentParameters.GetWithDefault("num_ghosts", 4.0f);
+                activeGhosts = Mathf.RoundToInt(ghostParam);
+                _pacManArea.SetActiveGhostCount(activeGhosts);
+            }
+
+            // Only enforce MaxStep timeout when 0 ghosts are active; otherwise episodes end on death or board clear
+            MaxStep = activeGhosts <= 0 ? noGhostsMaxStep : 0;
 
             // 3. Clear residual velocities
             if (_rigidbody2D != null)

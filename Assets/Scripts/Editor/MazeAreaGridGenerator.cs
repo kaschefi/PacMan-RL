@@ -84,6 +84,7 @@ namespace Editor
                 sensor.SphereCastRadius = 0.25f;
                 sensor.RayLength = 16f;
                 sensor.ObservationStacks = 2;
+                sensor.RayLayerMask &= ~(1 << 6); // Exclude Collectibles layer so pellets don't occlude walls/ghosts
 
                 // 4. Configure DecisionRequester
                 var dr = go.GetComponent<Unity.MLAgents.DecisionRequester>();

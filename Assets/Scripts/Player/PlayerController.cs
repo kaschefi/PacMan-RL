@@ -34,7 +34,12 @@ namespace Player
         private Vector2 _lastDirection;
 
         public Vector2 LastDirection => _lastDirection;
-        public bool CanMoveDirection(Vector2 dir) => !DetectWallBorder(dir);
+        public bool CanMoveDirection(Vector2 dir)
+        {
+            Vector2 pos = (Vector2)transform.position;
+            Vector2 checkPos = Vector2.Distance(pos, NextDestination) <= 1.1f ? NextDestination : pos;
+            return !DetectWallBorderAt(checkPos, dir);
+        }
 
         // Sprite
         public SpriteRenderer spriteRenderer;
@@ -45,6 +50,7 @@ namespace Player
         private void Awake()
         {
             _rigidbody2D = GetComponent<Rigidbody2D>();
+            NextDestination = transform.position;
             if (!_hasInitializedSpawn)
             {
                 _spawnLocalPosition = transform.localPosition;
@@ -75,49 +81,54 @@ namespace Player
 
         private void FixedUpdate()
         {
-            // Debug.Log("FixedUpdate " + _lastInputDirection);
-
-            // Move the player
             var position = (Vector2)transform.position;
-            var positionVector = Vector2.MoveTowards(position, NextDestination, speed * Time.deltaTime);
-            _rigidbody2D.MovePosition(positionVector);
 
-            // Check if the player is centered in the tile
-            var isCentered = position == NextDestination;
-            if (!isCentered) return;
+            // Evaluate tile-center turns BEFORE MovePosition so Pac-Man does not stall 1 physics step at every tile center
+            if (Vector2.Distance(position, NextDestination) <= 0.001f)
+            {
+                position = NextDestination;
+                transform.position = new Vector3(position.x, position.y, transform.position.z);
 
-            // if is at the middle of a tile, has input and there is no wall in the direction of the input
-            if (_lastInputDirection != Vector2.zero && !DetectWallBorder(_lastInputDirection))
-            {
-                NextDestination = position + _lastInputDirection;
-                _lastDirection = _lastInputDirection;
-                animator.SetBool(IsMoving, true);
-                RotateRenderer();
+                // if is at the middle of a tile, has input and there is no wall in the direction of the input
+                if (_lastInputDirection != Vector2.zero && !DetectWallBorderAt(position, _lastInputDirection))
+                {
+                    NextDestination = position + _lastInputDirection;
+                    _lastDirection = _lastInputDirection;
+                    if (animator != null) animator.SetBool(IsMoving, true);
+                    RotateRenderer();
+                }
+                // if is at the middle of a tile and there is no wall in the current direction then continue in the same direction
+                else if (_lastDirection != Vector2.zero && !DetectWallBorderAt(position, _lastDirection))
+                {
+                    NextDestination = position + _lastDirection;
+                    if (animator != null) animator.SetBool(IsMoving, true);
+                }
+                else
+                {
+                    if (animator != null) animator.SetBool(IsMoving, false);
+                }
             }
-            // if is at the middle of a tile and there is no wall in the current direction then continue in the same direction
-            else if (!DetectWallBorder(_lastDirection))
+
+            if (Vector2.Distance(position, NextDestination) > 0.001f)
             {
-                NextDestination = position + _lastDirection;
-                animator.SetBool(IsMoving, true);
-            }
-            else
-            {
-                animator.SetBool(IsMoving, false);
+                var positionVector = Vector2.MoveTowards(position, NextDestination, speed * Time.deltaTime);
+                _rigidbody2D.MovePosition(positionVector);
             }
         }
 
         private void RotateRenderer()
         {
+            if (spriteRenderer == null) return;
             var angle = Vector2.SignedAngle(Vector2.right, _lastDirection);
             spriteRenderer.transform.rotation = Quaternion.Euler(0, 0, angle);
-            // transform.rotation = Quaternion.Euler(0, 0, angle);
         }
 
-        private bool DetectWallBorder(Vector2 dir)
+        private bool DetectWallBorder(Vector2 dir) => DetectWallBorderAt((Vector2)transform.position, dir);
+
+        private bool DetectWallBorderAt(Vector2 pos, Vector2 dir)
         {
             if (tilemap == null) return false;
             // Detect a tile in the direction of the dir vector parameter
-            var pos = (Vector2)transform.position;
             var cellPosition = tilemap.WorldToCell(pos + dir);
             // Detect a door in the direction of the dir vector parameter using linecast
             var linecast = Physics2D.LinecastAll(pos + dir, pos);
