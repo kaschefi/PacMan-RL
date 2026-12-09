@@ -44,6 +44,7 @@ namespace Ghosts
         // Ghost direction variables
         public Vector2 initDirection = Vector2.left / 2;
         private Vector2 _direction;
+        public Vector2 CurrentDirection => _direction.sqrMagnitude > 0.001f ? _direction.normalized : Vector2.zero;
 
         // Ghost current mode
         public Vector2 NextTileDestination { get; set; }

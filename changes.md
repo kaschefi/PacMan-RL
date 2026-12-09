@@ -249,3 +249,20 @@ Automated diagnostic tool accessible via **`Tools > PacMan RL > Run Parallel Pre
    - Added automated Test 6 in `ParallelPrefabTester.cs` auditing agent component configuration.
 
 
+
+---
+
+## 9. Step 5: Pure-RL Observation Upgrade (28 → 39 Floats)
+
+To break through the 4-ghost ~85–90% board-clear plateau without introducing hand-engineered pathfinding (e.g., BFS), the vector observation space was expanded from **28 → 39 floats** using strictly raw perceptual state visible to a human player:
+
+1. **`GhostAiMovement.cs` (`Assets/Scripts/Ghosts/GhostAiMovement.cs`)**:
+   - Exposed `public Vector2 CurrentDirection => _direction.sqrMagnitude > 0.001f ? _direction.normalized : Vector2.zero;`.
+2. **`PacmanAgent.cs` (`Assets/Scripts/Player/PacmanAgent.cs`)**:
+   - Added **Pac-Man normalized maze position** (`agentLocalPos.x / 16f`, `agentLocalPos.y / 19f`, clamped to `[-1, 1]`) — **+2 floats**.
+   - Added **normalized distance to nearest pellet** (`Mathf.Clamp01(toPellet.magnitude / 40f)`) alongside its unit direction — **+1 float**.
+   - Added **each ghost's movement direction** (`ghostDir.x`, `ghostDir.y`) for all 4 ghosts — **+8 floats** (zero-padded when a ghost is inactive).
+   - Updated null-fallback observation padding from `28` → `39` floats.
+3. **Scene & Tooling**:
+   - Updated `VectorObservationSize` from `28` → `39` in `MazeAreaGridGenerator.cs` and across all 17 `BehaviorParameters` in `Assets/Scenes/Levels/OriginalLevel.unity`.
+   - Restored `beta: 0.015` in `Config/pacman_ppo.yaml` for a fresh run (`pacman_ppo_10`).

@@ -39,7 +39,7 @@ namespace Player
         public float deathPenalty = -10.0f;
 
         [Tooltip("Existential step penalty applied per decision step to discourage stalling/circling.")]
-        public float stepPenalty = -0.0005f;
+        public float stepPenalty = -0.0015f;
 
         [Tooltip("Minor penalty applied when attempting to steer into an immediately blocked wall.")]
         public float invalidMovePenalty = -0.001f;
@@ -49,7 +49,7 @@ namespace Player
         public bool enableCurriculum = true;
 
         [Tooltip("MaxStep limit applied only when 0 ghosts are active (Lesson 1). When ghosts are active, MaxStep is set to 0 (no timeout).")]
-        public int noGhostsMaxStep = 4000;
+        public int noGhostsMaxStep = 8000;
 
         private bool _isSubscribed;
 
@@ -149,34 +149,39 @@ namespace Player
         {
             if (_playerController == null || _pacManArea == null || _gameHandler == null)
             {
-                // Fallback zero observations if components are not yet initialized
-                for (int i = 0; i < 28; i++) sensor.AddObservation(0f);
+                // Fallback zero observations if components are not yet initialized (39 floats)
+                for (int i = 0; i < 39; i++) sensor.AddObservation(0f);
                 return;
             }
 
             Vector3 agentLocalPos = transform.localPosition;
 
-            // 1. Current Pac-Man Direction (2 floats)
+            // 1. Normalized Pac-Man Position in Maze (2 floats)
+            sensor.AddObservation(Mathf.Clamp(agentLocalPos.x / 16.0f, -1f, 1f));
+            sensor.AddObservation(Mathf.Clamp(agentLocalPos.y / 19.0f, -1f, 1f));
+
+            // 2. Current Pac-Man Direction (2 floats)
             Vector2 lastDir = _playerController.LastDirection;
             sensor.AddObservation(lastDir.x);
             sensor.AddObservation(lastDir.y);
 
-            // 2. Immediate Wall Proximity in 4 Cardinal Directions (4 floats: 1.0 = open, 0.0 = blocked)
+            // 3. Immediate Wall Proximity in 4 Cardinal Directions (4 floats: 1.0 = open, 0.0 = blocked)
             sensor.AddObservation(_playerController.CanMoveDirection(Vector2.up) ? 1.0f : 0.0f);
             sensor.AddObservation(_playerController.CanMoveDirection(Vector2.right) ? 1.0f : 0.0f);
             sensor.AddObservation(_playerController.CanMoveDirection(Vector2.down) ? 1.0f : 0.0f);
             sensor.AddObservation(_playerController.CanMoveDirection(Vector2.left) ? 1.0f : 0.0f);
 
-            // 3. Normalized Relative Vector to Nearest Pellet (2 floats)
+            // 4. Nearest Pellet: Normalized Direction (2 floats) + Normalized Distance (1 float)
             Vector2 toPellet = _pacManArea.GetRelativeVectorToNearestPellet(agentLocalPos);
             sensor.AddObservation(toPellet.sqrMagnitude > 0.001f ? toPellet.normalized : Vector2.zero);
+            sensor.AddObservation(Mathf.Clamp01(toPellet.magnitude / 40.0f));
 
-            // 4. Normalized Relative Vector to Nearest Energizer (2 floats)
+            // 5. Normalized Relative Vector to Nearest Energizer (2 floats)
             Vector2 toEnergizer = _pacManArea.GetRelativeVectorToNearestEnergizer(agentLocalPos);
             sensor.AddObservation(toEnergizer.sqrMagnitude > 0.001f ? toEnergizer.normalized : Vector2.zero);
 
-            // 5. Ghost State Observations (4 ghosts * 4 features = 16 floats)
-            // Each ghost provides: [Relative X / 32, Relative Y / 38, Normalized Distance, IsFrightened]
+            // 6. Ghost State Observations (4 ghosts * 6 features = 24 floats)
+            // Each ghost provides: [Relative X / 32, Relative Y / 38, Normalized Distance, IsFrightened, Dir X, Dir Y]
             GhostAiMovement[] ghosts = _pacManArea.Ghosts;
             for (int i = 0; i < 4; i++)
             {
@@ -184,10 +189,13 @@ namespace Player
                 {
                     Vector3 ghostLocalPos = ghosts[i].transform.localPosition;
                     Vector2 delta = (Vector2)(ghostLocalPos - agentLocalPos);
+                    Vector2 ghostDir = ghosts[i].CurrentDirection;
                     sensor.AddObservation(delta.x / 32.0f);
                     sensor.AddObservation(delta.y / 38.0f);
                     sensor.AddObservation(Mathf.Clamp01(delta.magnitude / 40.0f));
                     sensor.AddObservation(ghosts[i].CurrentMode == GhostMode.Frightened ? 1.0f : 0.0f);
+                    sensor.AddObservation(ghostDir.x);
+                    sensor.AddObservation(ghostDir.y);
                 }
                 else
                 {
@@ -196,10 +204,12 @@ namespace Player
                     sensor.AddObservation(0.0f);
                     sensor.AddObservation(0.0f);
                     sensor.AddObservation(0.0f);
+                    sensor.AddObservation(0.0f);
+                    sensor.AddObservation(0.0f);
                 }
             }
 
-            // 6. Global Environment Progress & Timers (2 floats)
+            // 7. Global Environment Progress & Timers (2 floats)
             float totalFrightenedTime = _gameHandler.FrightenedTimeTotal > 0 ? _gameHandler.FrightenedTimeTotal : 10f;
             sensor.AddObservation(Mathf.Clamp01(_gameHandler.FrightenedTimerRemaining / totalFrightenedTime));
 
@@ -303,7 +313,14 @@ namespace Player
 
         private void OnPelletEatenHandler(int points)
         {
-            AddReward(pelletReward);
+            float scale = 1f;
+            if (_gameHandler != null)
+            {
+                int totalPellets = _gameHandler.TotalPelletCount > 0 ? _gameHandler.TotalPelletCount : 244;
+                float progress = 1f - Mathf.Clamp01((float)_gameHandler.PelletCount / totalPellets);
+                scale = 1f + 2f * progress; // 1x (0.10) at start -> 3x (0.30) for the final pellets
+            }
+            AddReward(pelletReward * scale);
         }
 
         private void OnEnergizerEatenHandler(int points)

@@ -45285,7 +45285,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &70467292
@@ -45301,7 +45301,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -84040,7 +84040,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &137643330
@@ -84056,7 +84056,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -281440,7 +281440,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &483009938
@@ -281456,7 +281456,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -366006,7 +366006,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &591229580
@@ -366022,7 +366022,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -633021,7 +633021,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &1016669003
@@ -633037,7 +633037,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -660729,7 +660729,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &1060061838
@@ -660745,7 +660745,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -746833,7 +746833,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &1196887046
@@ -746849,7 +746849,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -819238,7 +819238,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &1304173232
@@ -819254,7 +819254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -1099387,7 +1099387,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &1773841972
@@ -1099403,7 +1099403,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -1110227,7 +1110227,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &1792050700
@@ -1110243,7 +1110243,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -1150855,7 +1150855,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &1852204684
@@ -1150871,7 +1150871,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -1172438,7 +1172438,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &1894978422
@@ -1172454,7 +1172454,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -1181608,7 +1181608,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &1916513536
@@ -1181624,7 +1181624,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -1245692,7 +1245692,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &2023545205
@@ -1245708,7 +1245708,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -1300402,7 +1300402,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &2119157503
@@ -1300418,7 +1300418,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -1312337,7 +1312337,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &2136626487
@@ -1312353,7 +1312353,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
@@ -1319700,7 +1319700,7 @@ MonoBehaviour:
   ghostEatenReward: 3.5
   boardClearedReward: 15
   deathPenalty: -10
-  stepPenalty: -0.0005
+  stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
 --- !u!114 &3059046656563892189
@@ -1319716,7 +1319716,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 28
+    VectorObservationSize: 39
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0

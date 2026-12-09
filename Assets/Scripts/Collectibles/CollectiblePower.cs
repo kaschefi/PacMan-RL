@@ -61,12 +61,12 @@ namespace Collectibles
             if (sh != null)
                 sh.AddScore(points);
 
+            // In RL: Deactivate rather than Destroy, so power pellets can be reset in 0.0s for the next episode
+            gameObject.SetActive(false);
+
             var gh = gameHandler != null ? gameHandler : GameHandler.GameHandler.Instance;
             if (gh != null)
                 gh.SwitchingFrightenedMode();
-
-            // In RL: Deactivate rather than Destroy, so power pellets can be reset in 0.0s for the next episode
-            gameObject.SetActive(false);
         }
 
         public void ResetPellet()

@@ -71,12 +71,15 @@ namespace Collectibles
                 if (_audioSource != null) _audioSource.Play();
             }
 
+            // In RL: Deactivate BEFORE DecrementPacGumNumber(), because eating the final pellet
+            // synchronously triggers OnBoardCleared -> EndEpisode -> OnEpisodeBegin -> ResetBoard -> ResetPellet().
+            // Deactivating after DecrementPacGumNumber() would disable this pellet in the newly reset episode,
+            // leaving only 239/240 active pellets so the next episode could never reach 0!
+            gameObject.SetActive(false);
+
             var gh = gameHandler != null ? gameHandler : GameHandler.GameHandler.Instance;
             if (gh != null)
                 gh.DecrementPacGumNumber();
-
-            // In RL: Deactivate rather than Destroy, so pellets can be reset in 0.0s for the next episode
-            gameObject.SetActive(false);
         }
 
         public void ResetPellet()

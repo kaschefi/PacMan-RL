@@ -4,8 +4,8 @@ behaviors:
     hyperparameters:
       batch_size: 1024
       buffer_size: 10240
-      learning_rate: 0.0001
-      beta: 0.002                # Low entropy for final fine-tuning polish
+      learning_rate: 0.0003
+      beta: 0.015                # Balanced exploration for fresh 39-float run
       beta_schedule: linear
       epsilon: 0.2
       lambd: 0.95
@@ -37,7 +37,7 @@ environment_parameters:
           behavior: PacmanAgent
           signal_smoothing: true
           min_lesson_length: 100
-          threshold: 12.0
+          threshold: 45.0
         value: 0.0
       - name: Lesson2_OneGhost
         completion_criteria:
@@ -45,7 +45,7 @@ environment_parameters:
           behavior: PacmanAgent
           signal_smoothing: true
           min_lesson_length: 150
-          threshold: 8.0
+          threshold: 25.0
         value: 1.0
       - name: Lesson3_TwoGhosts
         completion_criteria:
@@ -53,7 +53,7 @@ environment_parameters:
           behavior: PacmanAgent
           signal_smoothing: true
           min_lesson_length: 200
-          threshold: 10.0
+          threshold: 25.0
         value: 2.0
       - name: Lesson4_FullGame
         value: 4.0

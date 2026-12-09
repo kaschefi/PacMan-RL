@@ -59,7 +59,7 @@ namespace Editor
                     Undo.RegisterCreatedObjectUndo(bp, "Add BehaviorParameters");
                 }
                 bp.BehaviorName = "PacmanAgent";
-                bp.BrainParameters.VectorObservationSize = 28;
+                bp.BrainParameters.VectorObservationSize = 39;
                 bp.BrainParameters.NumStackedVectorObservations = 1;
                 bp.BrainParameters.ActionSpec = Unity.MLAgents.Actuators.ActionSpec.MakeDiscrete(5);
 
