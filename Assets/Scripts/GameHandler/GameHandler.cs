@@ -48,7 +48,7 @@ namespace GameHandler
 
         public int PelletCount => _pacGumCount;
         public int TotalPelletCount => _totalPacGumCount;
-        public float FrightenedTimerRemaining => Mathf.Max(0f, frightenedTime - _frightenTimer);
+        public float FrightenedTimerRemaining => _switcherModeTimerPaused ? Mathf.Max(0f, frightenedTime - _frightenTimer) : 0f;
         public float FrightenedTimeTotal => frightenedTime;
         public CollectiblePacGum[] AllPacGums => _allPacGums;
         public CollectiblePower[] AllPowerPellets => _allPowerPellets;

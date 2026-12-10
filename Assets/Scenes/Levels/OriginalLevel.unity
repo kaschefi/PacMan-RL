@@ -45281,10 +45281,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -84036,10 +84036,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -281436,10 +281436,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -366002,10 +366002,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -633017,10 +633017,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -660725,10 +660725,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -746829,10 +746829,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -819234,10 +819234,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -1099383,10 +1099383,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -1110223,10 +1110223,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -1150851,10 +1150851,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -1172434,10 +1172434,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -1181604,10 +1181604,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -1245688,10 +1245688,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -1300398,10 +1300398,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -1312333,10 +1312333,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
@@ -1319696,10 +1319696,10 @@ MonoBehaviour:
   _gameHandler: {fileID: 0}
   _rigidbody2D: {fileID: 0}
   pelletReward: 0.1
-  energizerReward: 0.5
-  ghostEatenReward: 3.5
-  boardClearedReward: 15
-  deathPenalty: -10
+  energizerReward: 0
+  ghostEatenReward: 1
+  boardClearedReward: 25
+  deathPenalty: -8
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1

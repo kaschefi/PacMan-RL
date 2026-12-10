@@ -1,0 +1,283 @@
+using System;
+using GameHandler;
+using Ghosts;
+using Unity.MLAgents.Sensors;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+namespace Player
+{
+    /// <summary>
+    /// Zero-physics 2D local grid sensor centered on Pac-Man.
+    /// Produces a (gridSize x gridSize x 5) tensor for CNN processing:
+    ///   Channel 0: Walls
+    ///   Channel 1: Active standard pellets
+    ///   Channel 2: Active energizers (power pellets)
+    ///   Channel 3: Dangerous ghosts (Chase / Scatter)
+    ///   Channel 4: Frightened ghosts (Edible)
+    /// </summary>
+    public class PacmanGridSensorComponent : SensorComponent
+    {
+        [Tooltip("Width and height of the local square grid centered on Pac-Man (must be odd).")]
+        public int gridSize = 15;
+
+        [Tooltip("Name reported to ML-Agents.")]
+        public string sensorName = "PacmanGridSensor";
+
+        private PacmanGridSensor _sensor;
+
+        public override ISensor[] CreateSensors()
+        {
+            int size = Mathf.Max(3, gridSize | 1); // ensure odd >= 3
+            _sensor = new PacmanGridSensor(transform, size, sensorName);
+            return new ISensor[] { _sensor };
+        }
+    }
+
+    public class PacmanGridSensor : ISensor
+    {
+        private const int NumChannels = 5;
+
+        private readonly Transform _agentTransform;
+        private readonly int _gridSize;
+        private readonly int _halfSize;
+        private readonly string _name;
+        private readonly ObservationSpec _observationSpec;
+        private readonly float[] _buffer;
+
+        private PlayerController _playerController;
+        private PacManArea _pacManArea;
+        private GameHandler.GameHandler _gameHandler;
+
+        // Cached static maze data (walls and collectible cell coordinates never move)
+        private bool _cacheInitialized;
+        private BoundsInt _wallBounds;
+        private bool[] _wallGrid;
+        private Vector3Int[] _pelletCells;
+        private Vector3Int[] _powerCells;
+
+        public PacmanGridSensor(Transform agentTransform, int gridSize, string name)
+        {
+            _agentTransform = agentTransform;
+            _gridSize = gridSize;
+            _halfSize = gridSize / 2;
+            _name = name;
+            _observationSpec = ObservationSpec.Visual(NumChannels, gridSize, gridSize);
+            _buffer = new float[gridSize * gridSize * NumChannels];
+        }
+
+        private void EnsureReferences()
+        {
+            if (_agentTransform == null) return;
+
+            if (_playerController == null)
+                _playerController = _agentTransform.GetComponent<PlayerController>();
+
+            if (_pacManArea == null || _gameHandler == null)
+            {
+                Transform areaRoot = PacManArea.FindAreaRoot(_agentTransform);
+                Transform searchRoot = areaRoot != null
+                    ? areaRoot
+                    : (_agentTransform.parent != null ? _agentTransform.parent : _agentTransform);
+
+                if (_pacManArea == null)
+                    _pacManArea = searchRoot.GetComponent<PacManArea>() ??
+                                  searchRoot.GetComponentInChildren<PacManArea>(true);
+
+                if (_gameHandler == null)
+                    _gameHandler = searchRoot.GetComponentInChildren<GameHandler.GameHandler>(true) ??
+                                   _agentTransform.GetComponentInParent<GameHandler.GameHandler>();
+            }
+        }
+
+        public ObservationSpec GetObservationSpec() => _observationSpec;
+
+        public CompressionSpec GetCompressionSpec() => CompressionSpec.Default();
+
+        public byte[] GetCompressedObservation() => null;
+
+        public string GetName() => _name;
+
+        public void Update() { }
+
+        public void Reset() { }
+
+        private void InitializeStaticCache(Tilemap tilemap)
+        {
+            if (_cacheInitialized || tilemap == null) return;
+
+            tilemap.CompressBounds();
+            _wallBounds = tilemap.cellBounds;
+            int w = _wallBounds.size.x;
+            int h = _wallBounds.size.y;
+            _wallGrid = new bool[w * h];
+
+            for (int y = 0; y < h; y++)
+            {
+                int cy = _wallBounds.yMin + y;
+                int rowOffset = y * w;
+                for (int x = 0; x < w; x++)
+                {
+                    int cx = _wallBounds.xMin + x;
+                    _wallGrid[rowOffset + x] = tilemap.HasTile(new Vector3Int(cx, cy, _wallBounds.zMin));
+                }
+            }
+
+            if (_gameHandler != null)
+            {
+                if (_gameHandler.AllPacGums != null)
+                {
+                    var pellets = _gameHandler.AllPacGums;
+                    _pelletCells = new Vector3Int[pellets.Length];
+                    for (int i = 0; i < pellets.Length; i++)
+                    {
+                        if (pellets[i] != null)
+                            _pelletCells[i] = tilemap.WorldToCell(pellets[i].transform.position);
+                    }
+                }
+
+                if (_gameHandler.AllPowerPellets != null)
+                {
+                    var powers = _gameHandler.AllPowerPellets;
+                    _powerCells = new Vector3Int[powers.Length];
+                    for (int i = 0; i < powers.Length; i++)
+                    {
+                        if (powers[i] != null)
+                            _powerCells[i] = tilemap.WorldToCell(powers[i].transform.position);
+                    }
+                }
+            }
+
+            _cacheInitialized = true;
+        }
+
+        private bool IsWallCached(int cx, int cy)
+        {
+            int lx = cx - _wallBounds.xMin;
+            int ly = cy - _wallBounds.yMin;
+            if (lx < 0 || lx >= _wallBounds.size.x || ly < 0 || ly >= _wallBounds.size.y)
+                return false;
+            return _wallGrid[ly * _wallBounds.size.x + lx];
+        }
+
+        public int Write(ObservationWriter writer)
+        {
+            Array.Clear(_buffer, 0, _buffer.Length);
+            EnsureReferences();
+
+            Tilemap tilemap = _playerController != null ? _playerController.tilemap : null;
+            if (tilemap != null && _agentTransform != null)
+            {
+                if (!_cacheInitialized)
+                    InitializeStaticCache(tilemap);
+
+                Vector3Int centerCell = tilemap.WorldToCell(_agentTransform.position);
+
+                // Channel 0: Walls (cached array lookup)
+                for (int dy = -_halfSize; dy <= _halfSize; dy++)
+                {
+                    int gy = dy + _halfSize;
+                    int cy = centerCell.y + dy;
+                    for (int dx = -_halfSize; dx <= _halfSize; dx++)
+                    {
+                        if (IsWallCached(centerCell.x + dx, cy))
+                        {
+                            SetCell(gy, dx + _halfSize, 0, 1f);
+                        }
+                    }
+                }
+
+                // Channel 1: Active standard pellets (cached cell coordinates)
+                if (_gameHandler != null && _gameHandler.AllPacGums != null && _pelletCells != null)
+                {
+                    var pellets = _gameHandler.AllPacGums;
+                    for (int i = 0; i < pellets.Length; i++)
+                    {
+                        var pellet = pellets[i];
+                        if (pellet != null && pellet.gameObject.activeSelf)
+                        {
+                            MarkCell(centerCell, _pelletCells[i], 1);
+                        }
+                    }
+                }
+
+                // Channel 2: Active energizers (cached cell coordinates)
+                if (_gameHandler != null && _gameHandler.AllPowerPellets != null && _powerCells != null)
+                {
+                    var powers = _gameHandler.AllPowerPellets;
+                    for (int i = 0; i < powers.Length; i++)
+                    {
+                        var power = powers[i];
+                        if (power != null && power.gameObject.activeSelf)
+                        {
+                            MarkCell(centerCell, _powerCells[i], 2);
+                        }
+                    }
+                }
+
+                // Channel 3 (Dangerous) & Channel 4 (Frightened) ghosts
+                GhostAiMovement[] ghosts = _pacManArea != null ? _pacManArea.Ghosts :
+                    (_gameHandler != null ? _gameHandler.Ghosts : null);
+                if (ghosts != null)
+                {
+                    for (int i = 0; i < ghosts.Length; i++)
+                    {
+                        var ghost = ghosts[i];
+                        if (ghost == null || !ghost.gameObject.activeInHierarchy) continue;
+
+                        GhostMode mode = ghost.CurrentMode;
+                        if (mode == GhostMode.Chase || mode == GhostMode.Scatter)
+                        {
+                            MarkWorldPos(tilemap, centerCell, ghost.transform.position, 3);
+                        }
+                        else if (mode == GhostMode.Frightened)
+                        {
+                            MarkWorldPos(tilemap, centerCell, ghost.transform.position, 4);
+                        }
+                    }
+                }
+            }
+
+            // Write CHW tensor to ObservationWriter (matches ObservationSpec.Visual(channels, height, width))
+            int idx = 0;
+            for (int y = 0; y < _gridSize; y++)
+            {
+                for (int x = 0; x < _gridSize; x++)
+                {
+                    for (int c = 0; c < NumChannels; c++)
+                    {
+                        writer[c, y, x] = _buffer[idx++];
+                    }
+                }
+            }
+
+            return _buffer.Length;
+        }
+
+        private void MarkCell(Vector3Int centerCell, Vector3Int cell, int channel)
+        {
+            int dx = cell.x - centerCell.x;
+            int dy = cell.y - centerCell.y;
+            if (dx >= -_halfSize && dx <= _halfSize && dy >= -_halfSize && dy <= _halfSize)
+            {
+                SetCell(dy + _halfSize, dx + _halfSize, channel, 1f);
+            }
+        }
+
+        private void MarkWorldPos(Tilemap tilemap, Vector3Int centerCell, Vector3 worldPos, int channel)
+        {
+            Vector3Int cell = tilemap.WorldToCell(worldPos);
+            int dx = cell.x - centerCell.x;
+            int dy = cell.y - centerCell.y;
+            if (dx >= -_halfSize && dx <= _halfSize && dy >= -_halfSize && dy <= _halfSize)
+            {
+                SetCell(dy + _halfSize, dx + _halfSize, channel, 1f);
+            }
+        }
+
+        private void SetCell(int y, int x, int channel, float value)
+        {
+            _buffer[(y * _gridSize + x) * NumChannels + channel] = value;
+        }
+    }
+}

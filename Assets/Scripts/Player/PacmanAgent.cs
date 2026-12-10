@@ -14,6 +14,7 @@ namespace Player
     /// and 0.0s episode resets across parallel training environments.
     /// </summary>
     [RequireComponent(typeof(PlayerController))]
+    [RequireComponent(typeof(PacmanGridSensorComponent))]
     public class PacmanAgent : Agent
     {
         [Header("Local Environment References (Auto-resolved if null)")]
@@ -27,16 +28,16 @@ namespace Player
         public float pelletReward = 0.10f;
 
         [Tooltip("Dense reward granted when Pac-Man consumes a power pellet / energizer.")]
-        public float energizerReward = 0.50f;
+        public float energizerReward = 0.0f;
 
         [Tooltip("Dense reward granted when Pac-Man eats a frightened ghost.")]
-        public float ghostEatenReward = 3.50f;
+        public float ghostEatenReward = 1.0f;
 
         [Tooltip("Terminal reward granted when all pellets in the maze are cleared (Win condition).")]
-        public float boardClearedReward = 15.0f;
+        public float boardClearedReward = 25.0f;
 
         [Tooltip("Terminal penalty applied when Pac-Man is caught by a dangerous ghost (Loss condition).")]
-        public float deathPenalty = -10.0f;
+        public float deathPenalty = -8.0f;
 
         [Tooltip("Existential step penalty applied per decision step to discourage stalling/circling.")]
         public float stepPenalty = -0.0015f;
@@ -52,6 +53,24 @@ namespace Player
         public int noGhostsMaxStep = 8000;
 
         private bool _isSubscribed;
+
+        protected override void Awake()
+        {
+            base.Awake();
+
+            // Ensure the 15x15 local grid sensor is attached before Agent.OnEnable() registers sensors
+            if (GetComponent<PacmanGridSensorComponent>() == null)
+            {
+                gameObject.AddComponent<PacmanGridSensorComponent>();
+            }
+
+            // Avoid applying stepPenalty/invalidMovePenalty 5x per decision when DecisionPeriod > 1
+            var decisionRequester = GetComponent<DecisionRequester>();
+            if (decisionRequester != null)
+            {
+                decisionRequester.TakeActionsBetweenDecisions = false;
+            }
+        }
 
         public override void Initialize()
         {
@@ -190,10 +209,16 @@ namespace Player
                     Vector3 ghostLocalPos = ghosts[i].transform.localPosition;
                     Vector2 delta = (Vector2)(ghostLocalPos - agentLocalPos);
                     Vector2 ghostDir = ghosts[i].CurrentDirection;
+                    float modeFlag = 0.0f;
+                    if (ghosts[i].CurrentMode == GhostMode.Frightened)
+                        modeFlag = 1.0f;
+                    else if (ghosts[i].CurrentMode == GhostMode.Chase || ghosts[i].CurrentMode == GhostMode.Scatter)
+                        modeFlag = -1.0f;
+
                     sensor.AddObservation(delta.x / 32.0f);
                     sensor.AddObservation(delta.y / 38.0f);
                     sensor.AddObservation(Mathf.Clamp01(delta.magnitude / 40.0f));
-                    sensor.AddObservation(ghosts[i].CurrentMode == GhostMode.Frightened ? 1.0f : 0.0f);
+                    sensor.AddObservation(modeFlag);
                     sensor.AddObservation(ghostDir.x);
                     sensor.AddObservation(ghostDir.y);
                 }
@@ -335,12 +360,14 @@ namespace Player
 
         private void OnBoardClearedHandler()
         {
+            Academy.Instance.StatsRecorder.Add("Custom/WinRate", 1.0f);
             AddReward(boardClearedReward);
             EndEpisode();
         }
 
         private void OnPlayerDiedHandler()
         {
+            Academy.Instance.StatsRecorder.Add("Custom/WinRate", 0.0f);
             AddReward(deathPenalty);
             EndEpisode();
         }
