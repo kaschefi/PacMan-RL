@@ -284,6 +284,34 @@ namespace Player
             AddReward(stepPenalty);
         }
 
+        public override void WriteDiscreteActionMask(IDiscreteActionMask actionMask)
+        {
+            if (_playerController == null) return;
+
+            bool canUp = _playerController.CanMoveDirection(Vector2.up);
+            bool canRight = _playerController.CanMoveDirection(Vector2.right);
+            bool canDown = _playerController.CanMoveDirection(Vector2.down);
+            bool canLeft = _playerController.CanMoveDirection(Vector2.left);
+
+            if (canUp || canRight || canDown || canLeft)
+            {
+                // Mask redundant No-Op and blocked wall directions so only legal moves are sampled
+                actionMask.SetActionEnabled(0, 0, false);
+                if (!canUp) actionMask.SetActionEnabled(0, 1, false);
+                if (!canRight) actionMask.SetActionEnabled(0, 2, false);
+                if (!canDown) actionMask.SetActionEnabled(0, 3, false);
+                if (!canLeft) actionMask.SetActionEnabled(0, 4, false);
+            }
+            else
+            {
+                // Safety fallback: never mask all actions
+                actionMask.SetActionEnabled(0, 1, false);
+                actionMask.SetActionEnabled(0, 2, false);
+                actionMask.SetActionEnabled(0, 3, false);
+                actionMask.SetActionEnabled(0, 4, false);
+            }
+        }
+
         public override void Heuristic(in ActionBuffers actionsOut)
         {
             var discreteActions = actionsOut.DiscreteActions;

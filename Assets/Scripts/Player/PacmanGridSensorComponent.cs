@@ -8,13 +8,18 @@ using UnityEngine.Tilemaps;
 namespace Player
 {
     /// <summary>
-    /// Zero-physics 2D local grid sensor centered on Pac-Man.
-    /// Produces a (gridSize x gridSize x 5) tensor for CNN processing:
-    ///   Channel 0: Walls
-    ///   Channel 1: Active standard pellets
-    ///   Channel 2: Active energizers (power pellets)
-    ///   Channel 3: Dangerous ghosts (Chase / Scatter)
-    ///   Channel 4: Frightened ghosts (Edible)
+    /// Zero-physics multi-scale 2D grid sensor centered on Pac-Man ("fovea + peripheral").
+    /// Produces a (gridSize x gridSize x 8) tensor for CNN processing:
+    ///   Channels 0-4 (Local 1x1 tiles/cell, +/-7 tiles):
+    ///     0: Walls
+    ///     1: Active standard pellets
+    ///     2: Active energizers (power pellets)
+    ///     3: Dangerous ghosts (Chase / Scatter)
+    ///     4: Frightened ghosts (Edible)
+    ///   Channels 5-7 (Peripheral 3x3 tiles/cell, +/-22 tiles = full maze):
+    ///     5: Any active standard pellet in 3x3 patch
+    ///     6: Any active energizer in 3x3 patch
+    ///     7: Any dangerous ghost in 3x3 patch
     /// </summary>
     public class PacmanGridSensorComponent : SensorComponent
     {
@@ -36,7 +41,7 @@ namespace Player
 
     public class PacmanGridSensor : ISensor
     {
-        private const int NumChannels = 5;
+        private const int NumChannels = 8;
 
         private readonly Transform _agentTransform;
         private readonly int _gridSize;
@@ -187,7 +192,7 @@ namespace Player
                     }
                 }
 
-                // Channel 1: Active standard pellets (cached cell coordinates)
+                // Channel 1 (Local) & Channel 5 (Peripheral): Active standard pellets
                 if (_gameHandler != null && _gameHandler.AllPacGums != null && _pelletCells != null)
                 {
                     var pellets = _gameHandler.AllPacGums;
@@ -197,11 +202,12 @@ namespace Player
                         if (pellet != null && pellet.gameObject.activeSelf)
                         {
                             MarkCell(centerCell, _pelletCells[i], 1);
+                            MarkPeripheralCell(centerCell, _pelletCells[i], 5);
                         }
                     }
                 }
 
-                // Channel 2: Active energizers (cached cell coordinates)
+                // Channel 2 (Local) & Channel 6 (Peripheral): Active energizers
                 if (_gameHandler != null && _gameHandler.AllPowerPellets != null && _powerCells != null)
                 {
                     var powers = _gameHandler.AllPowerPellets;
@@ -211,11 +217,12 @@ namespace Player
                         if (power != null && power.gameObject.activeSelf)
                         {
                             MarkCell(centerCell, _powerCells[i], 2);
+                            MarkPeripheralCell(centerCell, _powerCells[i], 6);
                         }
                     }
                 }
 
-                // Channel 3 (Dangerous) & Channel 4 (Frightened) ghosts
+                // Channel 3 (Local Dangerous), Channel 4 (Local Frightened), Channel 7 (Peripheral Dangerous)
                 GhostAiMovement[] ghosts = _pacManArea != null ? _pacManArea.Ghosts :
                     (_gameHandler != null ? _gameHandler.Ghosts : null);
                 if (ghosts != null)
@@ -228,7 +235,9 @@ namespace Player
                         GhostMode mode = ghost.CurrentMode;
                         if (mode == GhostMode.Chase || mode == GhostMode.Scatter)
                         {
-                            MarkWorldPos(tilemap, centerCell, ghost.transform.position, 3);
+                            Vector3Int ghostCell = tilemap.WorldToCell(ghost.transform.position);
+                            MarkCell(centerCell, ghostCell, 3);
+                            MarkPeripheralCell(centerCell, ghostCell, 7);
                         }
                         else if (mode == GhostMode.Frightened)
                         {
@@ -261,6 +270,19 @@ namespace Player
             if (dx >= -_halfSize && dx <= _halfSize && dy >= -_halfSize && dy <= _halfSize)
             {
                 SetCell(dy + _halfSize, dx + _halfSize, channel, 1f);
+            }
+        }
+
+        private void MarkPeripheralCell(Vector3Int centerCell, Vector3Int cell, int channel)
+        {
+            int dx = cell.x - centerCell.x;
+            int dy = cell.y - centerCell.y;
+            // Symmetric 3x3 tiling centered on Pac-Man: [-1..1] -> 0, [2..4] -> +1, [-4..-2] -> -1, covering 45x45 tiles
+            int px = Mathf.FloorToInt((dx + 1) / 3f);
+            int py = Mathf.FloorToInt((dy + 1) / 3f);
+            if (px >= -_halfSize && px <= _halfSize && py >= -_halfSize && py <= _halfSize)
+            {
+                SetCell(py + _halfSize, px + _halfSize, channel, 1f);
             }
         }
 

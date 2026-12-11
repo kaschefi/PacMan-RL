@@ -45188,6 +45188,7 @@ GameObject:
   - component: {fileID: 70467291}
   - component: {fileID: 70467290}
   - component: {fileID: 70467289}
+  - component: {fileID: 70467298}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -45288,6 +45289,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &70467292
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45515,6 +45517,20 @@ Transform:
   - {fileID: 1986440321}
   m_Father: {fileID: 207982222}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &70467298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70467287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &70629014
 GameObject:
   m_ObjectHideFlags: 0
@@ -83943,6 +83959,7 @@ GameObject:
   - component: {fileID: 137643329}
   - component: {fileID: 137643328}
   - component: {fileID: 137643327}
+  - component: {fileID: 137643336}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -84043,6 +84060,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &137643330
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84270,6 +84288,20 @@ Transform:
   - {fileID: 1086813609}
   m_Father: {fileID: 188075533}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &137643336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137643325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &137893550
 GameObject:
   m_ObjectHideFlags: 0
@@ -281343,6 +281375,7 @@ GameObject:
   - component: {fileID: 483009937}
   - component: {fileID: 483009936}
   - component: {fileID: 483009935}
+  - component: {fileID: 483009944}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -281443,6 +281476,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &483009938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -281670,6 +281704,20 @@ Transform:
   - {fileID: 226586030}
   m_Father: {fileID: 1603654901}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &483009944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 483009933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &483350895
 GameObject:
   m_ObjectHideFlags: 0
@@ -365909,6 +365957,7 @@ GameObject:
   - component: {fileID: 591229579}
   - component: {fileID: 591229578}
   - component: {fileID: 591229577}
+  - component: {fileID: 591229586}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -366009,6 +366058,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &591229580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -366236,6 +366286,20 @@ Transform:
   - {fileID: 307865112}
   m_Father: {fileID: 473183992}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &591229586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 591229575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &591721394
 GameObject:
   m_ObjectHideFlags: 0
@@ -632924,6 +632988,7 @@ GameObject:
   - component: {fileID: 1016669002}
   - component: {fileID: 1016669001}
   - component: {fileID: 1016669000}
+  - component: {fileID: 1016669009}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -633024,6 +633089,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &1016669003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -633251,6 +633317,20 @@ Transform:
   - {fileID: 1301036398}
   m_Father: {fileID: 1538375616}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1016669009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1016668998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &1016905300
 GameObject:
   m_ObjectHideFlags: 0
@@ -660632,6 +660712,7 @@ GameObject:
   - component: {fileID: 1060061837}
   - component: {fileID: 1060061836}
   - component: {fileID: 1060061835}
+  - component: {fileID: 1060061844}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -660732,6 +660813,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &1060061838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -660959,6 +661041,20 @@ Transform:
   - {fileID: 398506042}
   m_Father: {fileID: 498433113}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1060061844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1060061833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &1060244972
 GameObject:
   m_ObjectHideFlags: 0
@@ -746736,6 +746832,7 @@ GameObject:
   - component: {fileID: 1196887045}
   - component: {fileID: 1196887044}
   - component: {fileID: 1196887043}
+  - component: {fileID: 1196887052}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -746836,6 +746933,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &1196887046
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -747063,6 +747161,20 @@ Transform:
   - {fileID: 696951061}
   m_Father: {fileID: 1542041977}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1196887052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1196887041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &1197111589
 GameObject:
   m_ObjectHideFlags: 0
@@ -819141,6 +819253,7 @@ GameObject:
   - component: {fileID: 1304173231}
   - component: {fileID: 1304173230}
   - component: {fileID: 1304173229}
+  - component: {fileID: 1304173238}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -819241,6 +819354,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &1304173232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -819468,6 +819582,20 @@ Transform:
   - {fileID: 385930062}
   m_Father: {fileID: 826068890}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1304173238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1304173227}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &1304462217
 GameObject:
   m_ObjectHideFlags: 0
@@ -1099290,6 +1099418,7 @@ GameObject:
   - component: {fileID: 1773841971}
   - component: {fileID: 1773841970}
   - component: {fileID: 1773841969}
+  - component: {fileID: 1773841978}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1099390,6 +1099519,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &1773841972
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1099617,6 +1099747,20 @@ Transform:
   - {fileID: 654589608}
   m_Father: {fileID: 43161826}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1773841978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773841967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &1775227227
 GameObject:
   m_ObjectHideFlags: 0
@@ -1110130,6 +1110274,7 @@ GameObject:
   - component: {fileID: 1792050699}
   - component: {fileID: 1792050698}
   - component: {fileID: 1792050697}
+  - component: {fileID: 1792050706}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1110230,6 +1110375,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &1792050700
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1110457,6 +1110603,20 @@ Transform:
   - {fileID: 1896955152}
   m_Father: {fileID: 1856413052}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1792050706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1792050695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &1792055465
 GameObject:
   m_ObjectHideFlags: 0
@@ -1150758,6 +1150918,7 @@ GameObject:
   - component: {fileID: 1852204683}
   - component: {fileID: 1852204682}
   - component: {fileID: 1852204681}
+  - component: {fileID: 1852204690}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1150858,6 +1151019,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &1852204684
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1151085,6 +1151247,20 @@ Transform:
   - {fileID: 615162340}
   m_Father: {fileID: 1136247127}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1852204690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852204679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &1852324594
 GameObject:
   m_ObjectHideFlags: 0
@@ -1172341,6 +1172517,7 @@ GameObject:
   - component: {fileID: 1894978421}
   - component: {fileID: 1894978420}
   - component: {fileID: 1894978419}
+  - component: {fileID: 1894978428}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1172441,6 +1172618,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &1894978422
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1172668,6 +1172846,20 @@ Transform:
   - {fileID: 2059906064}
   m_Father: {fileID: 1125634318}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1894978428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1894978417}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &1895011924
 GameObject:
   m_ObjectHideFlags: 0
@@ -1181511,6 +1181703,7 @@ GameObject:
   - component: {fileID: 1916513535}
   - component: {fileID: 1916513534}
   - component: {fileID: 1916513533}
+  - component: {fileID: 1916513542}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1181611,6 +1181804,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &1916513536
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1181838,6 +1182032,20 @@ Transform:
   - {fileID: 629699598}
   m_Father: {fileID: 1008013917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1916513542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916513531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &1917446618
 GameObject:
   m_ObjectHideFlags: 0
@@ -1245595,6 +1245803,7 @@ GameObject:
   - component: {fileID: 2023545204}
   - component: {fileID: 2023545203}
   - component: {fileID: 2023545202}
+  - component: {fileID: 2023545211}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1245695,6 +1245904,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &2023545205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1245717,9 +1245927,9 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 0}
+  m_Model: {fileID: 5022602860645237092, guid: 7b4ef6ed8e244994b83f84e1b9c3e125, type: 3}
   m_InferenceDevice: 0
-  m_BehaviorType: 0
+  m_BehaviorType: 2
   m_BehaviorName: PacmanAgent
   TeamId: 0
   m_UseChildSensors: 1
@@ -1245922,6 +1246132,20 @@ Transform:
   - {fileID: 682516282}
   m_Father: {fileID: 1080328090}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2023545211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2023545200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &2023712449
 GameObject:
   m_ObjectHideFlags: 0
@@ -1300305,6 +1300529,7 @@ GameObject:
   - component: {fileID: 2119157502}
   - component: {fileID: 2119157501}
   - component: {fileID: 2119157500}
+  - component: {fileID: 2119157509}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1300405,6 +1300630,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &2119157503
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1300632,6 +1300858,20 @@ Transform:
   - {fileID: 1763856286}
   m_Father: {fileID: 459970393}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2119157509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2119157498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &2119819072
 GameObject:
   m_ObjectHideFlags: 0
@@ -1312240,6 +1312480,7 @@ GameObject:
   - component: {fileID: 2136626486}
   - component: {fileID: 2136626485}
   - component: {fileID: 2136626484}
+  - component: {fileID: 2136626493}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1312340,6 +1312581,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &2136626487
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1312567,6 +1312809,20 @@ Transform:
   - {fileID: 1050985084}
   m_Father: {fileID: 1757863462}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2136626493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2136626482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1 &2136905576
 GameObject:
   m_ObjectHideFlags: 0
@@ -1319617,6 +1319873,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3059046657380163144, guid: f05022444497d1b4d99bf0ac818eddcf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3059046656563892186}
+    - targetCorrespondingSourceObject: {fileID: 3059046657380163144, guid: f05022444497d1b4d99bf0ac818eddcf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3059046656563892190}
   m_SourcePrefab: {fileID: 100100000, guid: f05022444497d1b4d99bf0ac818eddcf, type: 3}
 --- !u!114 &3059046656563892185 stripped
 MonoBehaviour:
@@ -1319703,6 +1319962,7 @@ MonoBehaviour:
   stepPenalty: -0.0015
   invalidMovePenalty: -0.001
   enableCurriculum: 1
+  noGhostsMaxStep: 8000
 --- !u!114 &3059046656563892189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1319734,6 +1319994,20 @@ MonoBehaviour:
   m_UseChildActuators: 1
   m_DeterministicInference: 0
   m_ObservableAttributeHandling: 0
+--- !u!114 &3059046656563892190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850121867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd9b3468cff08d469cd8c6b21c8813f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
+  gridSize: 15
+  sensorName: PacmanGridSensor
 --- !u!1001 &4648297893637207720
 PrefabInstance:
   m_ObjectHideFlags: 0

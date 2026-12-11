@@ -14,6 +14,10 @@ This document records all architectural refactorings and code modifications made
 4. [New Components & Editor Tooling](#4-new-components--editor-tooling)
 5. [Complete File Modification Matrix](#5-complete-file-modification-matrix)
 6. [Testing & Verification Guide](#6-testing--verification-guide)
+7. [Step 3: ML-Agents Package Integration & Event-Driven Episode Lifecycle](#7-step-3-ml-agents-package-integration--event-driven-episode-lifecycle-step-1-deliverable)
+8. [Step 4: Agent Architecture Implementation (`PacmanAgent.cs`)](#8-step-4-agent-architecture-implementation-pacmanagentcs)
+9. [Step 5: Pure-RL Observation Upgrade (28 → 39 Floats)](#9-step-5-pure-rl-observation-upgrade-28--39-floats)
+10. [Step 6: Multi-Scale `15×15×8` CNN Grid Sensor, Action Masking & Final PPO Setup](#10-step-6-multi-scale-15158-cnn-grid-sensor-action-masking--final-ppo-setup)
 
 ---
 
@@ -158,6 +162,7 @@ Automated diagnostic tool accessible via **`Tools > PacMan RL > Run Parallel Pre
 | File | Type | Changes Made |
 | :--- | :--- | :--- |
 | [`PacManArea.cs`](file:///c:/Unity/PacMan-RL/Assets/Scripts/GameHandler/PacManArea.cs) | **New** | Root area manager, component resolution, `ResetArea()` interface, bounding gizmo. |
+| [`PacmanGridSensorComponent.cs`](file:///c:/Unity/PacMan-RL/Assets/Scripts/Player/PacmanGridSensorComponent.cs) | **New** | Zero-physics multi-scale `15×15×8` grid `ISensor` (5 local `1×1` + 3 peripheral `3×3` channels) with cached static walls and collectible cell coordinates. |
 | [`MazeAreaGridGenerator.cs`](file:///c:/Unity/PacMan-RL/Assets/Scripts/Editor/MazeAreaGridGenerator.cs) | **New** | Editor window for 16x parallel grid generation with 50-unit spacing. |
 | [`ParallelPrefabTester.cs`](file:///c:/Unity/PacMan-RL/Assets/Scripts/Editor/ParallelPrefabTester.cs) | **New** | 1-Click diagnostic verification window auditing the 3 Deadly Sins. |
 | [`GameHandler.cs`](file:///c:/Unity/PacMan-RL/Assets/Scripts/GameHandler/GameHandler.cs) | Modified | Removed `FindObjectsOfType`, removed `Destroy(this)`, localized child resolution, resolved CS1061 namespace shadowing via `global::ScoreHandler`, local `_playerLife` and `_scoreHandler` in resets. |
@@ -266,3 +271,30 @@ To break through the 4-ghost ~85–90% board-clear plateau without introducing h
 3. **Scene & Tooling**:
    - Updated `VectorObservationSize` from `28` → `39` in `MazeAreaGridGenerator.cs` and across all 17 `BehaviorParameters` in `Assets/Scenes/Levels/OriginalLevel.unity`.
    - Restored `beta: 0.015` in `Config/pacman_ppo.yaml` for a fresh run (`pacman_ppo_10`).
+
+---
+
+## 10. Step 6: Multi-Scale `15×15×8` CNN Grid Sensor, Action Masking & Final PPO Setup
+
+To overcome the 39-float Euclidean blind spot in 4-ghost gameplay while staying **100% pure RL** (no BFS or hand-crafted pathfinding), the following architectural and training upgrades were implemented across `pacman_ppo_11` → `pacman_ppo_13`:
+
+1. **Zero-Physics Multi-Scale Grid Sensor ([`PacmanGridSensorComponent.cs`](file:///c:/Unity/PacMan-RL/Assets/Scripts/Player/PacmanGridSensorComponent.cs))**:
+   - Implemented a custom `SensorComponent` + `ISensor` outputting a CHW tensor via `ObservationSpec.Visual(8, 15, 15)` (`match3` CNN encoder).
+   - **Static Caching (`InitializeStaticCache`):** Pre-bakes the Tilemap walls into a flat `bool[]` array and caches `Vector3Int` cell coordinates for all pellets and energizers once at startup (eliminating ~470 Unity Tilemap API calls per decision).
+   - **Channels 0–4 (Local Fovea, `1×1` tile/cell, `±7` tiles):** Walls, Active Pellets, Active Energizers, Dangerous Ghosts (`Chase`/`Scatter`), Frightened Ghosts.
+   - **Channels 5–7 (Peripheral Vision, `3×3` tiles/cell, `±22` tiles = `45×45` full-maze coverage):** Active Pellets, Active Energizers, Dangerous Ghosts—solving endgame pellet blindness with negligible CPU overhead.
+2. **Observation & Decision Bug Fixes**:
+   - **[`GameHandler.cs`](file:///c:/Unity/PacMan-RL/Assets/Scripts/GameHandler/GameHandler.cs):** Fixed `FrightenedTimerRemaining` to return `0f` when `!_switcherModeTimerPaused` (previously returned `10f` whenever frightened mode was inactive).
+   - **[`PacmanAgent.cs`](file:///c:/Unity/PacMan-RL/Assets/Scripts/Player/PacmanAgent.cs):**
+     - Encoded ghost mode distinctly as `+1.0` (Frightened), `-1.0` (Dangerous: `Chase`/`Scatter`), `0.0` (Harmless: `Eaten`/`LeavingHouse`/inactive).
+     - Auto-attached `PacmanGridSensorComponent` via `[RequireComponent]` + `Awake()` and disabled `DecisionRequester.TakeActionsBetweenDecisions` (preventing 5× `stepPenalty`/`invalidMovePenalty` multiplication per decision).
+     - Added `Custom/WinRate` TensorBoard logging (`1.0` on board clear, `0.0` on death).
+3. **Discrete Action Masking ([`PacmanAgent.cs`](file:///c:/Unity/PacMan-RL/Assets/Scripts/Player/PacmanAgent.cs))**:
+   - Implemented `WriteDiscreteActionMask(IDiscreteActionMask)` to mask blocked cardinal walls and the redundant `No-Op` action (with a safe fallback so at least one action is always enabled), breaking the `~0.69 = ln(2)` entropy floor.
+4. **Reward Rebalancing & Final PPO Config ([`PacmanAgent.cs`](file:///c:/Unity/PacMan-RL/Assets/Scripts/Player/PacmanAgent.cs), [`OriginalLevel.unity`](file:///c:/Unity/PacMan-RL/Assets/Scenes/Levels/OriginalLevel.unity), [`Config/pacman_ppo.yaml`](file:///c:/Unity/PacMan-RL/Config/pacman_ppo.yaml))**:
+   - Rebalanced rewards across code defaults and all 17 serialized `PacmanAgent` scene instances: `energizerReward = 0.0`, `ghostEatenReward = 1.0`, `boardClearedReward = 25.0`, `deathPenalty = -8.0` (keeping `pelletReward = 0.10` scaled `1× → 3×` and `stepPenalty = -0.0015`).
+   - Updated `Config/pacman_ppo.yaml`: `vis_encode_type: match3`, `normalize: true`, removed LSTM `memory`, `gamma: 0.995`, `time_horizon: 512`, `beta: 0.005`, `max_steps: 5000000`, and mastery curriculum thresholds (`65.0 / 55.0 / 50.0`).
+5. **Headless Build Configuration ([`ProjectSettings/EditorBuildSettings.asset`](file:///c:/Unity/PacMan-RL/ProjectSettings/EditorBuildSettings.asset))**:
+   - Moved `Assets/Scenes/Levels/OriginalLevel.unity` to scene index `0` so standalone `--no-graphics` builds (`Builds/PacManUnity.exe`) boot straight into parallel training.
+6. **Final Verified PPO Result (`pacman_ppo_13`)**:
+   - Reached **`89.4%` peak full-game (4-ghost) win rate** (`Mean Reward: 72.01`, `Entropy: 0.030` at 3.96M steps; `~62–75%` steady win rate).

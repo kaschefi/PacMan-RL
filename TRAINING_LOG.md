@@ -1,6 +1,6 @@
 # Pac-Man RL Training & Engineering Log
 
-Chronological documentation of the bugs discovered, environment/sensor fixes, reward shaping iterations, and curriculum adjustments across training runs (`pacman_ppo_05` → `pacman_ppo_08`).
+Chronological documentation of the bugs discovered, environment/sensor fixes, reward shaping iterations, and curriculum adjustments across training runs (`pacman_ppo_05` → `pacman_ppo_13`).
 
 ---
 
@@ -94,3 +94,70 @@ Chronological documentation of the bugs discovered, environment/sensor fixes, re
 2. **`PacmanAgent.cs`:** Added Pac-Man normalized `(x, y)` (+2), normalized distance to nearest pellet (+1), and `(dx, dy)` heading for all 4 ghosts (+8).
 3. **`OriginalLevel.unity` & `MazeAreaGridGenerator.cs`:** Updated `VectorObservationSize` from `28` → **`39`** across all 17 `BehaviorParameters`.
 4. **`Config/pacman_ppo.yaml`:** Restored `beta: 0.015` for the fresh `pacman_ppo_10` run (`Lesson1: 45.0`, `Lesson2: 25.0`, `Lesson3: 25.0`).
+
+---
+
+## Phase 5 — Spatial Vision CNN & Observation Bug Fixes (`pacman_ppo_11`)
+
+**Observed in `pacman_ppo_10`:**
+- Plateaued at **`~27–30` Mean Reward** (`0%` wins) in `Lesson4_FullGame` from 2.5M → 2.94M steps.
+
+**Root causes found & fixed:**
+1. **Spatial blindness (39 Euclidean floats):** Pac-Man could only check walls 1 tile away and saw straight-line Euclidean vectors to pellets/ghosts—a ghost 2 tiles away behind a wall looked identical to a ghost 2 tiles away in the same corridor.
+   - **Fix:** Added a custom zero-physics **`15×15×5` local grid sensor** (`Assets/Scripts/Player/PacmanGridSensorComponent.cs`) centered on Pac-Man (`Walls`, `Pellets`, `Energizers`, `Dangerous Ghosts`, `Frightened Ghosts`) with cached static wall grids and collectible cell coordinates.
+   - Switched `vis_encode_type` to **`match3`** (preserves 1-tile corridor precision), enabled `normalize: true`, and removed LSTM `memory`.
+2. **`FrightenedTimerRemaining` bug (`GameHandler.cs`):** Returned `10.0s` (`1.0` normalized) whenever frightened mode was *inactive* because `_frightenTimer` was `0f`.
+   - **Fix:** Return `0f` when `!_switcherModeTimerPaused`.
+3. **Ghost mode ambiguity (`PacmanAgent.cs`):** `Eaten` (harmless eyes) and `LeavingHouse` ghosts shared the same `0.0` flag as lethal `Chase` ghosts.
+   - **Fix:** Encoded ghost mode as `+1.0` (Frightened), `-1.0` (Dangerous: `Chase`/`Scatter`), `0.0` (Harmless/inactive).
+4. **5× penalty multiplication (`PacmanAgent.cs`):** `TakeActionsBetweenDecisions: 1` with `DecisionPeriod: 5` applied `stepPenalty` and `invalidMovePenalty` 5× per decision.
+   - **Fix:** Disabled `TakeActionsBetweenDecisions` automatically in `PacmanAgent.Awake()`.
+5. **Headless build setup (`EditorBuildSettings.asset`):** Moved `OriginalLevel.unity` to scene index `0` so standalone `--no-graphics` builds (`Builds/PacManUnity.exe`) train smoothly without Editor GUI stalls.
+
+**Result (`pacman_ppo_11`):**
+- Mean Reward jumped from **`~28` → `~47.6`** (`Peak: 48.55` at 1.64M steps), but watching inference revealed a **short-horizon local optimum**: Pac-Man rushed all 4 energizers immediately to farm `+3.50` ghost rewards, leaving zero energizers for late-game escapes (`0%` wins).
+
+---
+
+## Phase 6 — Balanced Rewards & Horizon Extension (`pacman_ppo_12`)
+
+**Changes implemented:**
+1. **Reward rebalancing (`PacmanAgent.cs`, `OriginalLevel.unity`):**
+   - `energizerReward`: `0.50` → **`0.00`** (energizers do not count toward board clear; treat as a survival tool rather than a turn-1 jackpot).
+   - `ghostEatenReward`: `3.50` → **`1.00`** (rewards tactical ghost clears without hijacking the objective).
+   - `boardClearedReward`: `15.0` → **`25.0`**; `deathPenalty`: `-10.0` → **`-8.0`** (prevents timid stalling).
+   - Added `Custom/WinRate` TensorBoard logging (`1.0` on board clear, `0.0` on death).
+2. **Longer planning horizon & entropy tuning (`Config/pacman_ppo.yaml`):**
+   - Increased `gamma` (`0.99` → **`0.995`**) and `time_horizon` (`256` → **`512`**).
+   - Lowered `beta` (`0.008` → **`0.0025`**) at 820k steps after noticing `Policy/Entropy` rising to `0.874`.
+
+**Result (`pacman_ppo_12`):**
+- Achieved the **first Full-Game (4-ghost) wins** (`4–11.1%` win rate; Mean Reward `~40–42.5` on the new scale, clearing ~93–96% of the board on losses).
+- Diagnosed the final two bottlenecks:
+  1. **Endgame blind spot:** When only ~10 scattered pellets remained outside the `15×15` (`±7` tile) window, the local pellet channel went completely blank.
+  2. **Entropy floor at `~0.688 ≈ ln(2)`:** Action `0` (`No-Op`) and pressing the current direction were 100% redundant, causing the policy to split 50/50 between them.
+
+---
+
+## Phase 7 — Pure-RL Multi-Scale Vision & Action Masking (`pacman_ppo_13` — Final PPO Model)
+
+**Strategy:** Solve the endgame blind spot and entropy floor using **100% pure RL** (zero BFS or hand-crafted pathfinding).
+
+**Changes implemented:**
+1. **Multi-Scale `15×15×8` Fovea + Peripheral Grid Sensor (`PacmanGridSensorComponent.cs`):**
+   - Kept the 5 high-res local `1×1` channels (`±7` tiles) and added 3 egocentric peripheral `3×3`-patch channels (`±22` tiles = `45×45` full-maze coverage) for **pellets**, **energizers**, and **dangerous ghosts**—giving full-board awareness with <1% extra CPU overhead.
+2. **Discrete Action Masking (`PacmanAgent.cs`):**
+   - Implemented `WriteDiscreteActionMask` to mask blocked walls and the redundant `No-Op` action (with a safe fallback so at least one action is always legal).
+3. **Mastery Curriculum Thresholds (`Config/pacman_ppo.yaml`):**
+   - Raised thresholds to `65.0` (0 ghosts) / `55.0` (1 ghost) / `50.0` (2 ghosts), `beta: 0.005`, `max_steps: 5,000,000`.
+
+**Final Results (`pacman_ppo_13`, Full Game — 4 Ghosts):**
+| Milestone | Mean Reward | Full-Game Win Rate | Policy Entropy |
+| :--- | ---: | ---: | ---: |
+| 1.14M steps | 53.60 | 39.5% | 0.104 |
+| 1.70M steps | 58.52 | 47.6% | 0.092 |
+| 2.72M steps | 63.68 | 66.7% | 0.077 |
+| 3.78M–3.94M (steady) | ~61–66 | ~62–75% | ~0.032 |
+| **3.96M steps (Peak)** | **72.01** | **89.4%** | **0.030** |
+
+- **Outcome:** Pure-RL PPO agent progressed from `0%` wins (`~28` reward) to **`65–75%` steady / `89.4%` peak win rate** against all 4 classic Pac-Man ghosts (near the `~74–76` typical-win ceiling).
