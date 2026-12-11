@@ -2,27 +2,27 @@ behaviors:
   PacmanAgent:
     trainer_type: sac
     hyperparameters:
-      batch_size: 256
-      buffer_size: 200000        # Off-policy replay buffer
+      batch_size: 128
+      buffer_size: 100000        # Off-policy replay buffer (~1.4 GB RAM for 15x15x8 grid)
       buffer_init_steps: 5000
       tau: 0.005
-      steps_per_update: 4.0
+      steps_per_update: 20.0     # Balanced CNN update rate for CPU training
       save_replay_buffer: false
-      init_entcoef: 0.5          # Automatic temperature tuning
+      init_entcoef: 0.05         # Appropriate starting temperature for discrete SAC + action masking
       learning_rate: 0.0003
       learning_rate_schedule: constant
     network_settings:
-      normalize: false
+      normalize: true
       hidden_units: 256
       num_layers: 2
-      vis_encode_type: simple
+      vis_encode_type: match3
     reward_signals:
       extrinsic:
-        gamma: 0.99
+        gamma: 0.995
         strength: 1.0
     keep_checkpoints: 5
-    max_steps: 10000000
-    time_horizon: 64
+    max_steps: 5000000
+    time_horizon: 128
     summary_freq: 20000
 
 environment_parameters:
@@ -34,7 +34,7 @@ environment_parameters:
           behavior: PacmanAgent
           signal_smoothing: true
           min_lesson_length: 100
-          threshold: 12.0
+          threshold: 65.0
         value: 0.0
       - name: Lesson2_OneGhost
         completion_criteria:
@@ -42,7 +42,7 @@ environment_parameters:
           behavior: PacmanAgent
           signal_smoothing: true
           min_lesson_length: 150
-          threshold: 12.0
+          threshold: 55.0
         value: 1.0
       - name: Lesson3_TwoGhosts
         completion_criteria:
@@ -50,7 +50,7 @@ environment_parameters:
           behavior: PacmanAgent
           signal_smoothing: true
           min_lesson_length: 200
-          threshold: 15.0
+          threshold: 50.0
         value: 2.0
       - name: Lesson4_FullGame
         value: 4.0
