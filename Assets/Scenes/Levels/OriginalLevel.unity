@@ -45531,6 +45531,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &70629014
 GameObject:
   m_ObjectHideFlags: 0
@@ -84302,6 +84305,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &137893550
 GameObject:
   m_ObjectHideFlags: 0
@@ -281718,6 +281724,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &483350895
 GameObject:
   m_ObjectHideFlags: 0
@@ -366300,6 +366309,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &591721394
 GameObject:
   m_ObjectHideFlags: 0
@@ -633331,6 +633343,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &1016905300
 GameObject:
   m_ObjectHideFlags: 0
@@ -661055,6 +661070,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &1060244972
 GameObject:
   m_ObjectHideFlags: 0
@@ -747175,6 +747193,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &1197111589
 GameObject:
   m_ObjectHideFlags: 0
@@ -798951,7 +798972,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1272153930
 Transform:
   m_ObjectHideFlags: 0
@@ -819596,6 +819617,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &1304462217
 GameObject:
   m_ObjectHideFlags: 0
@@ -891219,13 +891243,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1428136185}
+  - component: {fileID: 1428136186}
   m_Layer: 0
   m_Name: trainingArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1428136185
 Transform:
   m_ObjectHideFlags: 0
@@ -891255,6 +891280,24 @@ Transform:
   - {fileID: 1371290031}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1428136186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1428136184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 576ec1459d9a62142afb5aff0335b505, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameHandler.PacManArea
+  gameHandler: {fileID: 0}
+  player: {fileID: 0}
+  scoreHandler: {fileID: 0}
+  ghosts: []
+  areaDimensions: {x: 32, y: 38}
+  gizmoColor: {r: 0, g: 0.8, b: 1, a: 0.35}
 --- !u!1 &1428161765
 GameObject:
   m_ObjectHideFlags: 0
@@ -1099761,6 +1099804,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &1775227227
 GameObject:
   m_ObjectHideFlags: 0
@@ -1110617,6 +1110663,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &1792055465
 GameObject:
   m_ObjectHideFlags: 0
@@ -1151261,6 +1151310,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &1852324594
 GameObject:
   m_ObjectHideFlags: 0
@@ -1172860,6 +1172912,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &1895011924
 GameObject:
   m_ObjectHideFlags: 0
@@ -1182046,6 +1182101,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &1917446618
 GameObject:
   m_ObjectHideFlags: 0
@@ -1246146,6 +1246204,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &2023712449
 GameObject:
   m_ObjectHideFlags: 0
@@ -1300872,6 +1300933,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &2119819072
 GameObject:
   m_ObjectHideFlags: 0
@@ -1312823,6 +1312887,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1 &2136905576
 GameObject:
   m_ObjectHideFlags: 0
@@ -1319985,9 +1320052,9 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 0}
+  m_Model: {fileID: 5022602860645237092, guid: 7b4ef6ed8e244994b83f84e1b9c3e125, type: 3}
   m_InferenceDevice: 0
-  m_BehaviorType: 0
+  m_BehaviorType: 2
   m_BehaviorName: PacmanAgent
   TeamId: 0
   m_UseChildSensors: 1
@@ -1320008,6 +1320075,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
+  showDebugOverlay: 0
+  overlayPixelSize: 165
+  overlayOffset: {x: 12, y: 12}
 --- !u!1001 &4648297893637207720
 PrefabInstance:
   m_ObjectHideFlags: 0

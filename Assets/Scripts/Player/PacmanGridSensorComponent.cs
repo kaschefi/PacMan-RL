@@ -29,13 +29,167 @@ namespace Player
         [Tooltip("Name reported to ML-Agents.")]
         public string sensorName = "PacmanGridSensor";
 
+        [Header("Debug Visualization (Editor / Inference Only)")]
+        [Tooltip("Draw live 15x15 Local Fovea and Peripheral vision minimaps in the Game View.")]
+        public bool showDebugOverlay = true;
+
+        [Tooltip("Display size in screen pixels for each 15x15 minimap.")]
+        public int overlayPixelSize = 280;
+
+        [Tooltip("Top-left screen position of the debug overlay.")]
+        public Vector2 overlayOffset = new Vector2(16f, 16f);
+
         private PacmanGridSensor _sensor;
+        private Texture2D _localTex;
+        private Texture2D _peripheralTex;
+        private GUIStyle _headerStyle;
+        private GUIStyle _legendStyle;
 
         public override ISensor[] CreateSensors()
         {
             int size = Mathf.Max(3, gridSize | 1); // ensure odd >= 3
             _sensor = new PacmanGridSensor(transform, size, sensorName);
             return new ISensor[] { _sensor };
+        }
+
+        private void OnDestroy()
+        {
+            if (_localTex != null) Destroy(_localTex);
+            if (_peripheralTex != null) Destroy(_peripheralTex);
+        }
+
+        private void EnsureDebugTextures(int size)
+        {
+            if (_localTex == null || _localTex.width != size)
+            {
+                if (_localTex != null) Destroy(_localTex);
+                _localTex = new Texture2D(size, size, TextureFormat.RGBA32, false)
+                {
+                    filterMode = FilterMode.Point,
+                    wrapMode = TextureWrapMode.Clamp
+                };
+            }
+
+            if (_peripheralTex == null || _peripheralTex.width != size)
+            {
+                if (_peripheralTex != null) Destroy(_peripheralTex);
+                _peripheralTex = new Texture2D(size, size, TextureFormat.RGBA32, false)
+                {
+                    filterMode = FilterMode.Point,
+                    wrapMode = TextureWrapMode.Clamp
+                };
+            }
+        }
+
+        private void LateUpdate()
+        {
+            if (!showDebugOverlay || Application.isBatchMode || _sensor == null)
+                return;
+
+            _sensor.RefreshBuffer();
+
+            int size = _sensor.GridSize;
+            int half = size / 2;
+            EnsureDebugTextures(size);
+
+            Color bgLocal = new Color(0.07f, 0.07f, 0.11f, 1f);
+            Color bgPeriph = new Color(0.06f, 0.08f, 0.10f, 1f);
+            Color cWall = new Color(0.15f, 0.30f, 0.85f, 1f);
+            Color cPellet = new Color(0.95f, 0.85f, 0.45f, 1f);
+            Color cEnergizer = new Color(1.00f, 0.55f, 0.10f, 1f);
+            Color cDanger = new Color(1.00f, 0.18f, 0.18f, 1f);
+            Color cFrightened = new Color(0.10f, 0.90f, 1.00f, 1f);
+            Color cPacman = new Color(1.00f, 0.95f, 0.00f, 1f);
+
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    // Local Fovea (Channels 0-4)
+                    Color localCol = bgLocal;
+                    if (_sensor.GetCell(y, x, 0) > 0.5f) localCol = cWall;
+                    if (_sensor.GetCell(y, x, 1) > 0.5f) localCol = cPellet;
+                    if (_sensor.GetCell(y, x, 2) > 0.5f) localCol = cEnergizer;
+                    if (_sensor.GetCell(y, x, 4) > 0.5f) localCol = cFrightened;
+                    if (_sensor.GetCell(y, x, 3) > 0.5f) localCol = cDanger;
+                    if (x == half && y == half) localCol = cPacman;
+                    _localTex.SetPixel(x, y, localCol);
+
+                    // Peripheral Vision (Channels 5-7)
+                    Color periphCol = bgPeriph;
+                    if (_sensor.GetCell(y, x, 5) > 0.5f) periphCol = cPellet;
+                    if (_sensor.GetCell(y, x, 6) > 0.5f) periphCol = cEnergizer;
+                    if (_sensor.GetCell(y, x, 7) > 0.5f) periphCol = cDanger;
+                    if (x == half && y == half) periphCol = cPacman;
+                    _peripheralTex.SetPixel(x, y, periphCol);
+                }
+            }
+
+            _localTex.Apply(false);
+            _peripheralTex.Apply(false);
+        }
+
+        private void OnGUI()
+        {
+            if (!showDebugOverlay || Application.isBatchMode || _sensor == null || _localTex == null || _peripheralTex == null)
+                return;
+
+            int size = _sensor.GridSize;
+
+            if (_headerStyle == null)
+            {
+                _headerStyle = new GUIStyle(GUI.skin.label)
+                {
+                    fontSize = 16,
+                    fontStyle = FontStyle.Bold,
+                    alignment = TextAnchor.MiddleCenter
+                };
+                _headerStyle.normal.textColor = Color.white;
+            }
+
+            if (_legendStyle == null)
+            {
+                _legendStyle = new GUIStyle(GUI.skin.label)
+                {
+                    fontSize = 13,
+                    alignment = TextAnchor.MiddleCenter
+                };
+                _legendStyle.normal.textColor = new Color(0.88f, 0.88f, 0.88f, 1f);
+            }
+
+            float pad = 14f;
+            float gap = 16f;
+            float mapSize = Mathf.Max(75, overlayPixelSize);
+            float panelW = pad * 2f + mapSize * 2f + gap;
+            float panelH = pad * 2f + 26f + mapSize + 26f;
+
+            Rect panelRect = new Rect(overlayOffset.x, overlayOffset.y, panelW, panelH);
+            GUI.Box(panelRect, GUIContent.none);
+
+            float leftX = overlayOffset.x + pad;
+            float rightX = leftX + mapSize + gap;
+            float titleY = overlayOffset.y + pad;
+            float mapY = titleY + 24f;
+
+            GUI.Label(new Rect(leftX, titleY, mapSize, 22f), $"Local Fovea ({size}x{size})", _headerStyle);
+            GUI.Label(new Rect(rightX, titleY, mapSize, 22f), $"Peripheral ({size * 3}x{size * 3})", _headerStyle);
+
+            GUI.DrawTexture(new Rect(leftX, mapY, mapSize, mapSize), _localTex, ScaleMode.StretchToFill, false);
+            GUI.DrawTexture(new Rect(rightX, mapY, mapSize, mapSize), _peripheralTex, ScaleMode.StretchToFill, false);
+
+            GUI.Label(
+                new Rect(leftX, mapY + mapSize + 6f, mapSize * 2f + gap, 20f),
+                "Blue:Wall  Yellow:Pellet  Orange:Energizer  Red:Ghost  Cyan:Frightened",
+                _legendStyle
+            );
+        }
+
+        private void OnDrawGizmos()
+        {
+            if (!showDebugOverlay || !gameObject.activeInHierarchy) return;
+            int size = Mathf.Max(3, gridSize | 1);
+            Gizmos.color = new Color(1f, 0.92f, 0.016f, 0.6f);
+            Gizmos.DrawWireCube(transform.position, new Vector3(size, size, 0f));
         }
     }
 
@@ -165,7 +319,7 @@ namespace Player
             return _wallGrid[ly * _wallBounds.size.x + lx];
         }
 
-        public int Write(ObservationWriter writer)
+        public void RefreshBuffer()
         {
             Array.Clear(_buffer, 0, _buffer.Length);
             EnsureReferences();
@@ -246,6 +400,11 @@ namespace Player
                     }
                 }
             }
+        }
+
+        public int Write(ObservationWriter writer)
+        {
+            RefreshBuffer();
 
             // Write CHW tensor to ObservationWriter (matches ObservationSpec.Visual(channels, height, width))
             int idx = 0;
@@ -300,6 +459,13 @@ namespace Player
         private void SetCell(int y, int x, int channel, float value)
         {
             _buffer[(y * _gridSize + x) * NumChannels + channel] = value;
+        }
+
+        public int GridSize => _gridSize;
+
+        public float GetCell(int y, int x, int channel)
+        {
+            return _buffer[(y * _gridSize + x) * NumChannels + channel];
         }
     }
 }
