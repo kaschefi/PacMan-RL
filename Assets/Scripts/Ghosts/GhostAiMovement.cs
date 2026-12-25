@@ -41,6 +41,19 @@ namespace Ghosts
         public Sprite[] eyesSpriteArray;
         public SpriteRenderer bodyRenderer;
 
+        // Frightened visuals
+        [Header("Frightened Visuals")]
+        public Color frightenedColor = new Color(0.13f, 0.25f, 1f, 1f);
+        public Color frightenedEyesColor = Color.white;
+        public Material frightenedMaterial;
+
+        private Material _defaultBodyMaterial;
+        private Color _defaultBodyColor = Color.white;
+        private Material _defaultEyesMaterial;
+        private Color _defaultEyesColor = Color.white;
+        private Material _runtimeFrightenedMaterial;
+        private bool _hasCachedVisuals;
+
         // Ghost direction variables
         public Vector2 initDirection = Vector2.left / 2;
         private Vector2 _direction;
@@ -94,7 +107,17 @@ namespace Ghosts
                 _hasInitializedSpawn = true;
             }
             if (bodyAnimator == null) bodyAnimator = GetComponentInChildren<Animator>();
+            CacheDefaultVisuals();
             ResolveDependencies();
+        }
+
+        private void OnDestroy()
+        {
+            if (_runtimeFrightenedMaterial != null)
+            {
+                Destroy(_runtimeFrightenedMaterial);
+                _runtimeFrightenedMaterial = null;
+            }
         }
 
         private void Start()
@@ -213,11 +236,13 @@ namespace Ghosts
             {
                 case GhostMode.Scatter:
                 case GhostMode.Chase:
+                    RestoreNormalVisuals();
                     if (bodyRenderer != null) bodyRenderer.enabled = true;
                     if (eyesSpriteRenderer != null) eyesSpriteRenderer.enabled = true;
                     UpdateNormalMoveRunAnimation();
                     break;
                 case GhostMode.Frightened:
+                    ApplyFrightenedVisuals();
                     UpdateFrightenedAnimation();
                     if (MusicHandler.MusicHandler.Instance != null)
                         MusicHandler.MusicHandler.Instance.PlayPacmanChase();
@@ -226,6 +251,7 @@ namespace Ghosts
                     StartCoroutine(GhostEatenPause());
                     break;
                 case GhostMode.LeavingHouse:
+                    RestoreNormalVisuals();
                     if (bodyRenderer != null) bodyRenderer.enabled = true;
                     break;
                 default:
@@ -446,6 +472,81 @@ namespace Ghosts
 
         #region Animations functions
 
+        private void CacheDefaultVisuals()
+        {
+            if (_hasCachedVisuals)
+                return;
+
+            if (bodyRenderer != null)
+            {
+                _defaultBodyMaterial = bodyRenderer.sharedMaterial;
+                _defaultBodyColor = bodyRenderer.color;
+            }
+
+            if (eyesSpriteRenderer != null)
+            {
+                _defaultEyesMaterial = eyesSpriteRenderer.sharedMaterial;
+                _defaultEyesColor = eyesSpriteRenderer.color;
+            }
+
+            _hasCachedVisuals = true;
+        }
+
+        private Material GetFrightenedMaterial()
+        {
+            if (frightenedMaterial != null)
+                return frightenedMaterial;
+
+            if (_runtimeFrightenedMaterial == null)
+            {
+                Shader solidColorShader = Shader.Find("Custom/SpriteSolidColor");
+                if (solidColorShader != null)
+                {
+                    _runtimeFrightenedMaterial = new Material(solidColorShader);
+                }
+            }
+
+            return _runtimeFrightenedMaterial;
+        }
+
+        private void ApplyFrightenedVisuals()
+        {
+            CacheDefaultVisuals();
+            Material mat = GetFrightenedMaterial();
+
+            if (bodyRenderer != null)
+            {
+                if (mat != null)
+                    bodyRenderer.sharedMaterial = mat;
+                bodyRenderer.color = frightenedColor;
+            }
+
+            if (eyesSpriteRenderer != null)
+            {
+                if (mat != null)
+                    eyesSpriteRenderer.sharedMaterial = mat;
+                eyesSpriteRenderer.color = frightenedEyesColor;
+            }
+        }
+
+        private void RestoreNormalVisuals()
+        {
+            if (!_hasCachedVisuals)
+                return;
+
+            if (bodyRenderer != null)
+            {
+                bodyRenderer.sharedMaterial = _defaultBodyMaterial;
+                bodyRenderer.color = _defaultBodyColor;
+            }
+
+            if (eyesSpriteRenderer != null)
+            {
+                eyesSpriteRenderer.sharedMaterial = _defaultEyesMaterial;
+                eyesSpriteRenderer.color = _defaultEyesColor;
+            }
+        }
+
         private void UpdateFrightenedAnimation()
         {
             eyesSpriteRenderer.sprite = eyesSpriteArray[4];
@@ -571,6 +672,7 @@ namespace Ghosts
             if (ghostScoreDisplayer != null)
                 ghostScoreDisplayer.HideGhostScore();
 
+            RestoreNormalVisuals();
             UpdateNormalMoveEatenAnimation();
             eyesSpriteRenderer.enabled = true;
             PlayGoHomeAudio();
@@ -600,6 +702,7 @@ namespace Ghosts
             _currentWayPointDestinationIndex = 0;
             _ghostHomeReached = false;
 
+            RestoreNormalVisuals();
             if (bodyRenderer != null) bodyRenderer.enabled = true;
             if (eyesSpriteRenderer != null) eyesSpriteRenderer.enabled = true;
             if (bodyAnimator != null) bodyAnimator.enabled = true;

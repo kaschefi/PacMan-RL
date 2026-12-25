@@ -315834,7 +315834,7 @@ Camera:
   far clip plane: 5
   field of view: 60
   orthographic: 1
-  orthographic size: 105.6735
+  orthographic size: 22.964062
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -315859,7 +315859,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 64, y: 81.61, z: -2}
+  m_LocalPosition: {x: -11, y: 6.6099997, z: -2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -1320075,8 +1320075,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PacmanGridSensorComponent
   gridSize: 15
   sensorName: PacmanGridSensor
-  showDebugOverlay: 0
-  overlayPixelSize: 165
+  showDebugOverlay: 1
+  overlayPixelSize: 340
   overlayOffset: {x: 12, y: 12}
 --- !u!1001 &4648297893637207720
 PrefabInstance:
